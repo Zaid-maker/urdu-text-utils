@@ -348,6 +348,22 @@
  {
   "fn": "romanToUrdu",
   "args": [
+   "constructor"
+  ],
+  "options": {},
+  "expected": "cنسترcتر"
+ },
+ {
+  "fn": "romanToUrdu",
+  "args": [
+   "toString"
+  ],
+  "options": {},
+  "expected": "تسترنگ"
+ },
+ {
+  "fn": "romanToUrdu",
+  "args": [
    "qwerty!"
   ],
   "options": {},

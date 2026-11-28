@@ -37,11 +37,11 @@ body:
     id: context
     attributes:
       label: Context
-      description: Where did this text come from — news headlines, chat, poetry, names? Ambiguity often resolves with context, which is what the future statistical model will use.
+      description: Where did this text come from — news headlines, chat, poetry, names? Context can clarify intended readings and help evaluate dictionary and rule improvements.
   - type: checkboxes
     id: understanding
     attributes:
       label: Acknowledgment
       options:
-        - label: I understand rule-based transliteration is experimental and this report is lexicon data, not necessarily an immediate fix.
+        - label: I understand romanize and romanToUrdu are stable best-effort APIs, while Romanized slugs remain experimental; this report helps improve the lexicon but may not result in an immediate fix.
           required: true

@@ -266,8 +266,9 @@ const ROMAN_RULES: Array<[RegExp, string]> = [
 
 function romanWordToUrdu(word: string): string {
   const lower = word.toLowerCase();
-  const dictionary = ROMAN_DICTIONARY[lower];
-  if (dictionary) return dictionary;
+  if (Object.prototype.hasOwnProperty.call(ROMAN_DICTIONARY, lower)) {
+    return ROMAN_DICTIONARY[lower]!;
+  }
 
   let rest = lower;
   let out = "";

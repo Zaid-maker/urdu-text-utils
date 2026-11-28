@@ -193,6 +193,8 @@ for (const input of [
   "kaise",
   "kaisay",
   "chhota",
+  "constructor",
+  "toString",
   "qwerty!",
   "Mera, naam! 123 🙂",
   "aam",

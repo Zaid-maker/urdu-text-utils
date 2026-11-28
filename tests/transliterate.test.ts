@@ -57,6 +57,11 @@ describe("romanToUrdu", () => {
   it("uses approximate letter rules for unknown words", () => {
     expect(romanToUrdu("qwerty!")).toBe("قورتی!");
   });
+
+  it("uses fallback rules for inherited object property names", () => {
+    expect(romanToUrdu("constructor")).toBe("cنسترcتر");
+    expect(romanToUrdu("toString")).toBe("تسترنگ");
+  });
 });
 
 describe("normalizeRomanUrdu", () => {
