@@ -48,6 +48,15 @@ describe("romanToUrdu", () => {
     expect(romanToUrdu("Mera Naam")).toBe("میرا نام");
     expect(romanToUrdu("")).toBe("");
   });
+
+  it("uses dictionary words when punctuation is attached and preserves other characters", () => {
+    expect(romanToUrdu("Mera, naam! 123 🙂")).toBe("میرا, نام! 123 🙂");
+    expect(romanToUrdu("hay?")).toBe("ہے?");
+  });
+
+  it("uses approximate letter rules for unknown words", () => {
+    expect(romanToUrdu("qwerty!")).toBe("قورتی!");
+  });
 });
 
 describe("normalizeRomanUrdu", () => {
@@ -131,10 +140,8 @@ describe("romanize rule layer", () => {
 });
 
 describe("romanToUrdu punctuation", () => {
-  it("keeps punctuation and spacing, chunk by chunk", () => {
-    // Lookup happens per whitespace-chunk, so a word with attached punctuation
-    // falls back to the rules — but the punctuation itself always survives.
-    expect(romanToUrdu("mera naam, zaid hai!")).toBe("میرا نآم, زید ہی!");
+  it("keeps punctuation and spacing while looking up each word", () => {
+    expect(romanToUrdu("mera naam, zaid hai!")).toBe("میرا نام, زید ہے!");
     expect(romanToUrdu("mera  naam")).toBe("میرا  نام");
   });
 });

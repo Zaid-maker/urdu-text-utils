@@ -287,7 +287,7 @@
    "mera naam, zaid hai!"
   ],
   "options": {},
-  "expected": "میرا نآم, زید ہی!"
+  "expected": "میرا نام, زید ہے!"
  },
  {
   "fn": "romanToUrdu",
@@ -344,6 +344,22 @@
   ],
   "options": {},
   "expected": "چھوٹا"
+ },
+ {
+  "fn": "romanToUrdu",
+  "args": [
+   "qwerty!"
+  ],
+  "options": {},
+  "expected": "قورتی!"
+ },
+ {
+  "fn": "romanToUrdu",
+  "args": [
+   "Mera, naam! 123 🙂"
+  ],
+  "options": {},
+  "expected": "میرا, نام! 123 🙂"
  },
  {
   "fn": "romanToUrdu",

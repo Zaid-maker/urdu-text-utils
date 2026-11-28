@@ -193,6 +193,8 @@ for (const input of [
   "kaise",
   "kaisay",
   "chhota",
+  "qwerty!",
+  "Mera, naam! 123 🙂",
   "aam",
   "Pakistan",
   "ilm",

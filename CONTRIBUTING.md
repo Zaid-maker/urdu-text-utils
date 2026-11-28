@@ -100,8 +100,8 @@ Releases are tag-driven; see the "Releasing" section of the root README.
 
 ## Reporting transliteration issues
 
-`romanize` / `romanToUrdu` are `@experimental` (~70% word accuracy by design,
-pending the lexicon milestone). Wrong romanization of a *specific word* is a
-known limitation, not a bug — but if you found a dictionary word that maps
-wrong, or a rule that corrupts input, please open an issue with the
-transliteration template. Those reports feed directly into the lexicon.
+`romanize` / `romanToUrdu` are stable best-effort APIs, not linguistic
+translators. A wrong guess for an unseen or ambiguous word is an inherent
+limitation, but if you find a dictionary word that maps wrong or a rule that
+corrupts input, please open an issue with the transliteration template. Those
+reports help improve the shared lexicon.

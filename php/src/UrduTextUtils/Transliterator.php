@@ -8,9 +8,11 @@ namespace UrduTextUtils;
  * Transliteration between Urdu script and Roman Urdu — a faithful PHP port of
  * src/transliterate.ts.
  *
- * Urdu -> Roman Urdu is stable best-effort behavior, using dictionary entries
- * for known words and spelling rules for unseen ones. Roman Urdu -> Urdu and
- * transliterated slugs remain experimental because their input is ambiguous.
+ * Both transliteration directions are stable best-effort behavior, using
+ * dictionary entries for known words and spelling rules for unseen ones.
+ * Roman Urdu has no standard orthography, so reverse transliteration remains
+ * ambiguous. Transliteration-based slugs remain experimental because they can
+ * change URLs.
  */
 final class Transliterator
 {
@@ -181,18 +183,21 @@ final class Transliterator
     }
 
     /**
-     * Roman Urdu -> Urdu script. @experimental — substantially less accurate
-     * than romanize; Roman Urdu has no standard spelling.
+     * Roman Urdu -> Urdu script, using known spellings before approximate
+     * letter rules. Roman Urdu has no standard spelling, so ambiguous input
+     * and unknown words cannot be converted reliably. Punctuation, whitespace,
+     * digits, and non-Latin characters are preserved.
      */
     public static function romanToUrdu(string $input): string
     {
         if ($input === '') {
             return '';
         }
-        $chunks = preg_split('/(\s+)/u', $input, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY) ?: [];
-        $out = '';
-        foreach ($chunks as $chunk) {
-            $out .= preg_match('/^\s+$/u', $chunk) ? $chunk : self::romanWordToUrdu($chunk);
+        $out = preg_replace_callback('/[A-Za-z]+/', static function (array $matches): string {
+            return self::romanWordToUrdu($matches[0]);
+        }, $input);
+        if ($out === null) {
+            throw new \RuntimeException('Could not transliterate text: ' . preg_last_error_msg());
         }
         return $out;
     }

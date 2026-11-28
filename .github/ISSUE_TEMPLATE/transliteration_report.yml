@@ -5,12 +5,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        `romanize` and `romanToUrdu` are **@experimental** (~70% word
-        accuracy): Urdu script omits short vowels and Roman Urdu has no
-        standard orthography, so rule-based output is an approximation by
-        design. Wrong romanization of an unseen word is a known limitation —
-        but every concrete report below becomes a candidate entry for the
-        lexicon that will replace the rules, so they are genuinely valuable.
+        `romanize` and `romanToUrdu` are stable best-effort APIs, not
+        linguistic translators. Urdu script omits short vowels and Roman Urdu
+        has no standard orthography, so some output is necessarily an
+        approximation. Reports of incorrect dictionary entries or rules that
+        corrupt input are still valuable for improving the shared lexicon.
   - type: dropdown
     id: direction
     attributes:

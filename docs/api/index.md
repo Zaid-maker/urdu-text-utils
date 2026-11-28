@@ -226,9 +226,9 @@ rules. Unseen words may have ambiguous vowels because Urdu omits short vowels.
 Punctuation, digits, and non-Urdu text are preserved. Option: `capitalize`
 (default `false`). Returns `string`.
 
-### `romanToUrdu(input)` <Badge type="warning" text="experimental" />
+### `romanToUrdu(input)`
 
-Roman Urdu to Urdu script. Returns `string`.
+Best-effort Roman Urdu to Urdu script. Uses known dictionary spellings first, then approximate letter rules for unknown words. Roman Urdu has no standard spelling, so ambiguous input cannot be converted reliably. Punctuation, whitespace, digits and non-Latin characters are preserved. Returns `string`.
 
 ### `urduSlug(input, options?)` <Badge type="warning" text="experimental" />
 
