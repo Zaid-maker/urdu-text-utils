@@ -50,4 +50,4 @@ Urdu punctuation is its own set — the full stop is ۔ (U+06D4), the question m
 
 ## What this library is not
 
-It does not do stemming, part-of-speech tagging, spell correction or segmentation of run-together text. Those need a real lexicon and a model. The transliteration that is here is [explicitly marked experimental](/guide/transliteration) for the same reason: Urdu omits short vowels, so the mapping is ambiguous in principle, not just unimplemented.
+It does not do stemming, part-of-speech tagging, spell correction or segmentation of run-together text. Those need a real lexicon and a model. Transliteration is provided as a stable best-effort API, not as linguistic analysis: Urdu omits short vowels and Roman Urdu has no standard spelling, so some ambiguity is inherent.

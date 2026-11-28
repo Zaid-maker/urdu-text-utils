@@ -302,18 +302,21 @@ analyzeUrdu("پاکستان ایک خوبصورت ملک ہے۔ اس کی آبا
 
 ## Transliteration and slugs
 
-`romanize` is a stable best-effort Urdu-to-Roman-Urdu API. `romanToUrdu` and
-Romanized `urduSlug` output remain experimental; read the limitations before
-putting any transliteration in front of users.
+`romanize` and `romanToUrdu` are stable best-effort transliteration APIs.
+Romanized `urduSlug` output remains experimental; read the limitations before
+putting transliteration in front of users.
 
 Urdu script omits short vowels, so the mapping is genuinely ambiguous: `کتب` is `kitab` or `kutub` depending on context and no rule table can decide which. The reverse direction is worse, because Roman Urdu has no standard orthography (`hai` / `hay` / `he` all occur).
 
-`romanize` uses dictionary entries for known words and a rule fallback for
-unseen words. The rules handle aspirated digraphs, word-initial `و`/`ی` as
+Both transliteration directions use dictionary entries for known words and
+approximate rules for unseen ones. `romanize` rules handle aspirated digraphs,
+word-initial `و`/`ی` as
 consonants, word-final `ہ` as `-a`, and `ی` by position (`کھیل` → `khel`,
 `پڑھی` → `parhi`, `سڑکیں` → `sarkein`). Dictionary entries provide preferred
-spellings for listed words; rule output is approximate. Review results before
-using them in permanent identifiers or other irreversible workflows.
+spellings for listed words; `romanToUrdu` also preserves punctuation,
+whitespace, digits, and non-Latin characters. Roman Urdu has no standard
+orthography, so reverse conversion of unknown or ambiguous words is only a
+guess. Review results before relying on them.
 
 ```ts
 romanize("آپ کیسے ہیں"); // "aap kaisay hain"

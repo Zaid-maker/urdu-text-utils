@@ -8,9 +8,10 @@
  * which. The reverse direction is worse, because Roman Urdu has no standard
  * orthography (hai / hay / he / hei all occur in the wild).
  *
- * Urdu -> Roman Urdu is a stable best-effort API: it uses a dictionary for
- * known words and spelling rules for unseen ones. Roman Urdu -> Urdu and
- * transliterated slugs remain experimental because their input is ambiguous.
+ * Both transliteration directions are stable best-effort APIs: they use a
+ * dictionary for known words and spelling rules for unseen ones. Roman Urdu
+ * has no standard orthography, so reverse transliteration remains ambiguous.
+ * Transliteration-based slugs remain experimental because they can change URLs.
  */
 import { removeDiacritics, normalizeUrdu } from "./normalize.js";
 import { splitWords } from "./stats.js";
@@ -265,8 +266,9 @@ const ROMAN_RULES: Array<[RegExp, string]> = [
 
 function romanWordToUrdu(word: string): string {
   const lower = word.toLowerCase();
-  const dictionary = ROMAN_DICTIONARY[lower];
-  if (dictionary) return dictionary;
+  if (Object.prototype.hasOwnProperty.call(ROMAN_DICTIONARY, lower)) {
+    return ROMAN_DICTIONARY[lower]!;
+  }
 
   let rest = lower;
   let out = "";
@@ -297,17 +299,17 @@ function romanWordToUrdu(word: string): string {
 /**
  * Roman Urdu -> Urdu script.
  *
- * @experimental Substantially less accurate than {@link romanize}: Roman Urdu has
- * no standard spelling, so anything outside the dictionary is a guess.
+ * Uses known dictionary spellings first, then approximate letter rules for
+ * unknown words. Roman Urdu has no standard spelling, so ambiguous input and
+ * unknown words cannot be converted reliably. Punctuation, whitespace, digits,
+ * and non-Latin characters are preserved.
+ *
  * @example
  * romanToUrdu("mera naam zaid hai") // "میرا نام زید ہے"
  */
 export function romanToUrdu(input: string): string {
   if (!input) return "";
-  return input
-    .split(/(\s+)/u)
-    .map((chunk) => (/^\s+$/u.test(chunk) ? chunk : romanWordToUrdu(chunk)))
-    .join("");
+  return input.replace(/[A-Za-z]+/gu, (word) => romanWordToUrdu(word));
 }
 
 export interface SlugOptions {

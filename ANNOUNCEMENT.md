@@ -120,7 +120,7 @@ npm install urdu-text-utils                        # Node 18+, browsers, Deno, B
 
 ## What's next — and what to avoid today
 
-The one soft spot is transliteration. Urdu script omits short vowels, so `کتب` is *kitab* or *kutub* depending on context, and Roman Urdu has no standard orthography (`hai`/`hay`/`he` all occur). `romanize` and `romanToUrdu` are marked `@experimental` at roughly 70% word accuracy: a dictionary of ~650 high-frequency words plus a rule fallback. Dictionary hits are reliable; rule output is an approximation. If you need lossless slugs, use `urduSlug($text, preserveUrdu: true)`. A real lexicon plus a statistical model is the planned next milestone — and it's deliberately not faked today.
+The one soft spot is transliteration. Urdu script omits short vowels, so `کتب` is *kitab* or *kutub* depending on context, and Roman Urdu has no standard orthography (`hai`/`hay`/`he` all occur). `romanize` and `romanToUrdu` are stable best-effort APIs: dictionary hits use preferred spellings, while rules approximate unknown words. They do not promise linguistic accuracy or infer context. If you need lossless slugs, use `urduSlug($text, preserveUrdu: true)`. A statistical model or richer lexicon could improve coverage later; the library does not claim that rule-based transliteration can resolve inherent ambiguity.
 
 Everything else — normalization, detection, tokenization, stop words, stemming, collation, search, numbers, dates, name transliteration — is stable, tested, and identical in both languages. If you build Urdu software on a mixed JS/PHP stack, you can now normalize on the way in, on either side, and trust the other side to agree.
 

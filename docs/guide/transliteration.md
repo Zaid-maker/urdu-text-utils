@@ -68,12 +68,23 @@ Apply the normalizer to text you have identified as Roman Urdu. A Latin word can
 
 Urdu script omits short vowels. `کتب` can be read as *kitab* or *kutub*, depending on context, so no character-by-character mapping can always choose correctly. The reverse direction is also ambiguous: Roman Urdu has no standard spelling, and `hai`, `hay`, `he`, and `hei` can represent the same Urdu word.
 
-`romanize` is a stable best-effort API: it uses dictionary entries for known
-words and applies spelling rules to unseen ones. Urdu omits short vowels, so
-unseen-word output can still be ambiguous; this is transliteration, not
-translation or pronunciation analysis. `romanToUrdu` remains experimental and
-uses the same dictionary and known spelling variants before falling back to
-approximate letter rules.
+`romanize` and `romanToUrdu` are stable best-effort APIs: they use dictionary
+entries for known words and apply spelling rules to unseen ones. Urdu omits
+short vowels, and Roman Urdu has no standard spelling, so either direction can
+be ambiguous; this is transliteration, not translation or pronunciation
+analysis. `romanToUrdu` preserves punctuation, whitespace, digits, and
+non-Latin characters while converting Latin letter runs.
+
+```ts
+// docs-check
+import { romanToUrdu } from "urdu-text-utils";
+
+romanToUrdu("Mera, naam zaid hai! 123 🙂");
+// "میرا, نام زید ہے! 123 🙂"
+```
+
+Unknown words are approximated from their letters, so review output before
+relying on it in user-visible text or irreversible workflows.
 
 Some rules used by `romanize`:
 
