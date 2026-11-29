@@ -7,10 +7,10 @@ import { readFileSync, readdirSync, writeFileSync, unlinkSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const docsDir = join(root, "docs");
+const tscPath = join(root, "node_modules", "typescript", "bin", "tsc");
 const examplePattern = /^```(?:ts|typescript)(?:[ \t]+[^\r\n]*)?\r?\n([\s\S]*?)^```\s*$/gmu;
 const markedExample = /^\/\/ docs-check\s*\r?\n/u;
 
@@ -43,12 +43,12 @@ if (examples.length === 0) {
 }
 
 const compilerOptions = {
-  target: ts.ScriptTarget.ES2020,
-  module: ts.ModuleKind.ESNext,
-  moduleResolution: ts.ModuleResolutionKind.Bundler,
+  target: "ES2020",
+  module: "ESNext",
+  moduleResolution: "Bundler",
   strict: true,
   skipLibCheck: true,
-  noEmit: true,
+  noEmitOnError: true,
   types: [],
 };
 
@@ -57,47 +57,30 @@ let failed = false;
 for (const [index, example] of examples.entries()) {
   const stem = `.docs-example-check-${process.pid}-${index}`;
   const typeFile = join(root, `${stem}.ts`);
-  const runtimeFile = join(root, `${stem}.mjs`);
+  const configFile = join(root, `${stem}.json`);
+  const runtimeFile = join(root, `${stem}.js`);
 
   try {
     writeFileSync(typeFile, example.source, "utf8");
-    const program = ts.createProgram([typeFile], compilerOptions);
-    const diagnostics = ts.getPreEmitDiagnostics(program);
+    writeFileSync(
+      configFile,
+      JSON.stringify({ compilerOptions, files: [typeFile] }),
+      "utf8",
+    );
+    const typecheck = spawnSync(process.execPath, [tscPath, "--project", configFile], {
+      cwd: root,
+      encoding: "utf8",
+    });
 
-    if (diagnostics.length > 0) {
+    if (typecheck.status !== 0) {
       failed = true;
       console.error(`\n${relative(root, example.path)}: type-check failed`);
-      console.error(
-        ts.formatDiagnosticsWithColorAndContext(diagnostics, {
-          getCurrentDirectory: ts.sys.getCurrentDirectory,
-          getCanonicalFileName: (path) => path,
-          getNewLine: () => ts.sys.newLine,
-        }),
-      );
+      if (typecheck.stdout) console.error(typecheck.stdout.trimEnd());
+      if (typecheck.stderr) console.error(typecheck.stderr.trimEnd());
+      if (typecheck.error) console.error(typecheck.error.message);
       continue;
     }
 
-    const transpiled = ts.transpileModule(example.source, {
-      compilerOptions: {
-        module: ts.ModuleKind.ESNext,
-        target: ts.ScriptTarget.ES2020,
-      },
-      reportDiagnostics: true,
-    });
-    if (transpiled.diagnostics?.length) {
-      failed = true;
-      console.error(`\n${relative(root, example.path)}: transpilation failed`);
-      console.error(
-        ts.formatDiagnosticsWithColorAndContext(transpiled.diagnostics, {
-          getCurrentDirectory: ts.sys.getCurrentDirectory,
-          getCanonicalFileName: (path) => path,
-          getNewLine: () => ts.sys.newLine,
-        }),
-      );
-      continue;
-    }
-
-    writeFileSync(runtimeFile, transpiled.outputText, "utf8");
     const result = spawnSync(process.execPath, [runtimeFile], {
       cwd: root,
       encoding: "utf8",
@@ -113,7 +96,7 @@ for (const [index, example] of examples.entries()) {
 
     console.log(`  ok  ${relative(root, example.path)} example ${index + 1}`);
   } finally {
-    for (const path of [typeFile, runtimeFile]) {
+    for (const path of [typeFile, configFile, runtimeFile]) {
       try {
         unlinkSync(path);
       } catch (error) {
