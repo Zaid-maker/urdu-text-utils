@@ -212,7 +212,7 @@ console.log(a, b.length, c, d);`,
     try {
       run(
         process.execPath,
-        [tsc, "--noEmit", "--strict", "--target", "es2022", "--module", "nodenext", "--moduleResolution", "nodenext", tsFile],
+        [tsc, "--ignoreConfig", "--noEmit", "--strict", "--target", "es2022", "--module", "nodenext", "--moduleResolution", "nodenext", tsFile],
         { cwd: consumer, timeout: 90_000 },
       );
       pass("consumer TypeScript typechecks against the bundled d.ts");
