@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.10
+
+- Promote Urdu number word APIs to stable
+- Promote romanToUrdu to stable best-effort API
+- Migrate workspace to TypeScript 7
+- Fix CI compatibility after TypeScript 7 migration
+
+
 ## 0.4.5
 
 - Build package before benchmarks
